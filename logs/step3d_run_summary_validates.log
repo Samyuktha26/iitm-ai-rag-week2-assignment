@@ -1,0 +1,20 @@
+STEP:        step3d_run_summary_validates
+DESCRIPTION: RunSummary(elapsed_seconds=-1) raises as expected
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:17+00:00
+COMMAND:
+    python -c "
+    from src.pipeline.settings import RunSummary
+    from pydantic import ValidationError
+    try:
+        RunSummary(started_at=0, elapsed_seconds=-1, n_questions=0, n_succeeded=0, n_retries_total=0, total_cost_usd=0, fail_rate=0, use_fake=True)
+        print('FAIL — no validation error raised')
+        raise SystemExit(1)
+    except ValidationError as e:
+        print('PASS — ValidationError raised as expected:', str(e).splitlines()[0])
+    "
+--- OUTPUT ---
+PASS — ValidationError raised as expected: 1 validation error for RunSummary
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

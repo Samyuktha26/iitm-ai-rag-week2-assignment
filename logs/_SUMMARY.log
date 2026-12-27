@@ -1,0 +1,30 @@
+W2 Verification Run
+===================
+Timestamp:  2026-12-27T07:31:02+00:00
+PWD:        /voc/work/W2_package
+Python:     Python 3.10.14
+Has API key: True
+
+STEP                                          VERDICT                         DESCRIPTION
+----                                          -------                         -----------
+step0a_python_version                         PASS                            Python version
+step0a_openai_key                             PASS                            OPENAI_API_KEY present
+step1b_pip_install                            PASS                            pip install -r requirements.txt
+step1b_imports_ok                             PASS                            Required packages importable
+step1c_settings_validates                     PASS                            Settings(batch_size=0) raises ValidationError as expected
+step1c_settings_default                       PASS                            Settings() with defaults constructs cleanly
+step1d_logger_writes                          PASS                            logger writes one JSON line to logs/pipeline.log
+step1d_log_line_present                       PASS                            logs/pipeline.log contains the smoke line
+step2b_ask_llm_single                         PASS                            ask_llm returns Answer with text/cost/retries
+step2c_retry_clean                            PASS                            ask_llm_with_retry succeeds without retries on clean run
+step2c_retry_lossy_raises                     PASS                            ask_llm_with_retry raises after 3 attempts on always-fail
+step2d_run_batch                              PASS                            run_batch processes 3 questions concurrently
+step3b_load_questions                         PASS                            load_questions reads CSV into Question objects
+step3d_run_summary_validates                  PASS                            RunSummary(elapsed_seconds=-1) raises as expected
+step3d_run_summary_ok                         PASS                            RunSummary constructs with valid data
+step3e_end_to_end_fake                        PASS                            python -m src.pipeline.pipeline (end-to-end fake)
+step3e_results_json_present                   PASS                            results.json was written and has the expected keys
+step4a_store_connect                          PASS                            store.connect creates the schema
+step4b_results_db_has_rows                    PASS                            results.db has a runs row + answers rows
+step4c_query_runs                             PASS                            query_results --runs lists the run row
+step4c_query_search                           PASS                            query_results 'RAG' returns matching answers

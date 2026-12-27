@@ -1,0 +1,21 @@
+STEP:        step3e_results_json_present
+DESCRIPTION: results.json was written and has the expected keys
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:23+00:00
+COMMAND:
+    python -c "
+    import json
+    d = json.load(open('results.json'))
+    print('top-level keys:', sorted(d.keys()))
+    print('summary keys:', sorted(d['summary'].keys()))
+    print('n answers:', len(d['answers']))
+    print('first answer text:', d['answers'][0]['text'][:80])
+    "
+--- OUTPUT ---
+top-level keys: ['answers', 'summary']
+summary keys: ['elapsed_seconds', 'fail_rate', 'n_questions', 'n_retries_total', 'n_succeeded', 'started_at', 'total_cost_usd', 'use_fake']
+n answers: 20
+first answer text: (simulated answer for: What is retrieval-augmented generation in one sentence?..
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

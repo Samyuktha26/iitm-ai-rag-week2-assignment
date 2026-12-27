@@ -1,0 +1,22 @@
+STEP:        step2b_ask_llm_single
+DESCRIPTION: ask_llm returns Answer with text/cost/retries
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:06+00:00
+COMMAND:
+    python -c "
+    import asyncio
+    from src.pipeline.pipeline import ask_llm, Question
+    ans = asyncio.run(ask_llm(Question(text='What is RAG in one sentence?')))
+    print('type:', type(ans).__name__)
+    print('text:', ans.text[:80])
+    print('cost:', ans.cost_usd)
+    print('retries:', ans.retries)
+    "
+--- OUTPUT ---
+type: Answer
+text: RAG combines retrieval over a document corpus with an LLM, so answers are ground
+cost: 0.0001
+retries: 0
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

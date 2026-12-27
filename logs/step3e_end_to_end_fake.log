@@ -1,0 +1,11 @@
+STEP:        step3e_end_to_end_fake
+DESCRIPTION: python -m src.pipeline.pipeline (end-to-end fake)
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:17+00:00
+COMMAND:
+    python -m src.pipeline.pipeline
+--- OUTPUT ---
+wrote 20 answers to results.json in 5.76s
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

@@ -1,0 +1,28 @@
+STEP:        step2d_run_batch
+DESCRIPTION: run_batch processes 3 questions concurrently
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:14+00:00
+COMMAND:
+    python -c "
+    import asyncio, time
+    from src.pipeline.pipeline import run_batch, Question
+    questions = [
+        Question(text='What is RAG?'),
+        Question(text='Name three uses of vector databases.'),
+        Question(text='Why might an LLM hallucinate?'),
+    ]
+    t0 = time.time()
+    answers = asyncio.run(run_batch(questions))
+    elapsed = time.time() - t0
+    print(f'wall-clock: {elapsed:.2f}s')
+    for a in answers:
+        print(f'- {a.text[:60]}')
+    "
+--- OUTPUT ---
+wall-clock: 1.43s
+- RAG combines retrieval over a document corpus with an LLM, s
+- Vector databases power semantic search, RAG context retrieva
+- LLMs hallucinate when they produce confident text that isn't
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

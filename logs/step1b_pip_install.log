@@ -1,0 +1,10 @@
+STEP:        step1b_pip_install
+DESCRIPTION: pip install -r requirements.txt
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:02+00:00
+COMMAND:
+    pip install --break-system-packages -q -r requirements.txt
+--- OUTPUT ---
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

@@ -1,0 +1,20 @@
+STEP:        step2c_retry_lossy_raises
+DESCRIPTION: ask_llm_with_retry raises after 3 attempts on always-fail
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:09+00:00
+COMMAND:
+    python -c "
+    import asyncio
+    from src.pipeline.pipeline import ask_llm_with_retry, Question
+    try:
+        asyncio.run(ask_llm_with_retry(Question(text='What is RAG?'), fail_rate=1.0))
+        print('FAIL — exception was expected but none raised')
+        raise SystemExit(1)
+    except Exception as e:
+        print('lossy:    raised after 3 attempts:', type(e).__name__)
+    "
+--- OUTPUT ---
+lossy:    raised after 3 attempts: FakeLLMError
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

@@ -1,0 +1,11 @@
+STEP:        step1b_imports_ok
+DESCRIPTION: Required packages importable
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:04+00:00
+COMMAND:
+    python -c "import openai, pydantic, dotenv, httpx; print('OK · pydantic', pydantic.VERSION, '· openai', openai.__version__)"
+--- OUTPUT ---
+OK · pydantic 2.8.2 · openai 1.107.1
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

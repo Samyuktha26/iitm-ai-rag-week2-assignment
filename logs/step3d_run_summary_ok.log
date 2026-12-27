@@ -1,0 +1,25 @@
+STEP:        step3d_run_summary_ok
+DESCRIPTION: RunSummary constructs with valid data
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:17+00:00
+COMMAND:
+    python -c "
+    from src.pipeline.settings import RunSummary
+    import json
+    s = RunSummary(started_at=1717.0, elapsed_seconds=4.42, n_questions=20, n_succeeded=20, n_retries_total=0, total_cost_usd=0.002, fail_rate=0.0, use_fake=True)
+    print(json.dumps(s.model_dump(), indent=2))
+    "
+--- OUTPUT ---
+{
+  "started_at": 1717.0,
+  "elapsed_seconds": 4.42,
+  "n_questions": 20,
+  "n_succeeded": 20,
+  "n_retries_total": 0,
+  "total_cost_usd": 0.002,
+  "fail_rate": 0.0,
+  "use_fake": true
+}
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS
