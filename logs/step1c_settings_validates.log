@@ -1,0 +1,20 @@
+STEP:        step1c_settings_validates
+DESCRIPTION: Settings(batch_size=0) raises ValidationError as expected
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:05+00:00
+COMMAND:
+    python -c "
+    from src.pipeline.settings import Settings
+    from pydantic import ValidationError
+    try:
+        Settings(batch_size=0)
+        print('FAIL — no validation error raised')
+        raise SystemExit(1)
+    except ValidationError as e:
+        print('PASS — ValidationError raised as expected:', str(e).splitlines()[0])
+    "
+--- OUTPUT ---
+PASS — ValidationError raised as expected: 1 validation error for Settings
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

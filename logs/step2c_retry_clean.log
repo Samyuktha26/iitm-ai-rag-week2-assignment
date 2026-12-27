@@ -1,0 +1,16 @@
+STEP:        step2c_retry_clean
+DESCRIPTION: ask_llm_with_retry succeeds without retries on clean run
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:08+00:00
+COMMAND:
+    python -c "
+    import asyncio
+    from src.pipeline.pipeline import ask_llm_with_retry, Question
+    ans = asyncio.run(ask_llm_with_retry(Question(text='What is RAG?')))
+    print('clean:    retries =', ans.retries)
+    "
+--- OUTPUT ---
+clean:    retries = 0
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

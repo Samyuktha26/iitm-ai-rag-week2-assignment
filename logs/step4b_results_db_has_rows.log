@@ -1,0 +1,23 @@
+STEP:        step4b_results_db_has_rows
+DESCRIPTION: results.db has a runs row + answers rows
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:24+00:00
+COMMAND:
+    python -c "
+    import sqlite3
+    con = sqlite3.connect('results.db')
+    print('runs:')
+    for r in con.execute('SELECT id, n_questions, n_retries_total, total_cost_usd, fail_rate, use_fake FROM runs'):
+        print(' ', r)
+    print('answers per run:')
+    for r in con.execute('SELECT run_id, COUNT(*) FROM answers GROUP BY run_id'):
+        print(' ', r)
+    "
+--- OUTPUT ---
+runs:
+  (1, 20, 0, 0.0020000000000000005, 0.0, 1)
+answers per run:
+  (1, 20)
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

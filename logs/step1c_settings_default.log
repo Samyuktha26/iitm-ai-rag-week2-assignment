@@ -1,0 +1,23 @@
+STEP:        step1c_settings_default
+DESCRIPTION: Settings() with defaults constructs cleanly
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:05+00:00
+COMMAND:
+    python -c "
+    from src.pipeline.settings import Settings
+    import json
+    print(json.dumps(Settings().model_dump(mode='json'), indent=2))
+    "
+--- OUTPUT ---
+{
+  "questions_csv": "data/questions.csv",
+  "results_json": "results.json",
+  "results_db": "results.db",
+  "batch_size": 5,
+  "fail_rate": 0.0,
+  "model": "gpt-4o-mini",
+  "use_fake": true
+}
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

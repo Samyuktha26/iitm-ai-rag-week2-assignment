@@ -1,0 +1,11 @@
+STEP:        step1d_log_line_present
+DESCRIPTION: logs/pipeline.log contains the smoke line
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:06+00:00
+COMMAND:
+    test -f logs/pipeline.log && tail -1 logs/pipeline.log
+--- OUTPUT ---
+{"ts": 1798356666.253, "level": "INFO", "msg": "smoke test \u2014 settings: {'questions_csv': 'data/questions.csv', 'results_json': 'results.json', 'results_db': 'results.db', 'batch_size': 5, 'fail_rate': 0.0, 'model': 'gpt-4o-mini', 'use_fake': True}", "logger": "pipeline"}
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

@@ -1,0 +1,15 @@
+STEP:        step4a_store_connect
+DESCRIPTION: store.connect creates the schema
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:24+00:00
+COMMAND:
+    python -c "
+    from src.pipeline.store import connect
+    con = connect('test.db')
+    print(con.execute('SELECT name FROM sqlite_master WHERE type=\"table\"').fetchall())
+    " && rm -f test.db
+--- OUTPUT ---
+[('runs',), ('sqlite_sequence',), ('answers',)]
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS

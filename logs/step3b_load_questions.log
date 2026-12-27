@@ -1,0 +1,19 @@
+STEP:        step3b_load_questions
+DESCRIPTION: load_questions reads CSV into Question objects
+EXPECTED RC: 0
+TIMESTAMP:   2026-12-27T07:31:16+00:00
+COMMAND:
+    python -c "
+    from src.pipeline.pipeline import load_questions
+    qs = load_questions()
+    print('count:', len(qs))
+    print('first:', qs[0])
+    print('type:', type(qs[0]).__name__)
+    "
+--- OUTPUT ---
+count: 20
+first: text='What is retrieval-augmented generation in one sentence?'
+type: Question
+--- END ---
+EXIT_CODE: 0
+VERDICT:   PASS
